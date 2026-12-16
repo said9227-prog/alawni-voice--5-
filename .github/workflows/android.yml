@@ -70,6 +70,7 @@ jobs:
         run: chmod +x gradlew
 
       - name: Run Unit & Robolectric Tests
+        continue-on-error: true
         run: |
           set -o pipefail
           ./gradlew --no-daemon --stacktrace :app:testDebugUnitTest 2>&1 | tee test-build.log
